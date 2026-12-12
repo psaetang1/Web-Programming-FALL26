@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>I Love NY T-Shirt</title>
+    <style>
+        img {
+            /* Your code goes here */
+            position: relative;
+            left: 10px;
+            border: 2px solid black;
+            padding: 10px;
+            margin: 20px;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .words {
+            font-family: impact;
+            font-size: 60px;
+        }
+
+        .first {
+            /* Your code goes here */
+            position: absolute;
+            top: 150px;
+            left: 212px;
+            z-index: 1;
+        }
+
+        .heart {
+            color: red;
+            font-size: 80px;
+            /* Your code goes here */
+            position: absolute;
+            top: 128px;
+            left: 238px;
+            z-index: 1;
+        }
+
+        .last {
+            /* Your code goes here */
+            position: absolute;
+            top: 216px;
+            left: 212px;
+            z-index: 1;
+        }
+
+        div {
+            position: relative;
+            display: inline-block;
+            background-color: lightblue;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <span class="first words">I</span>
+
+        <span class="heart">&hearts;</span>
+
+        <span class="last words">NY</span>
+
+        <img src="tshirt.png" alt="White t-shirt">
+    </div>
+</body>
+</html>
