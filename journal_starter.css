@@ -1,0 +1,343 @@
+/* ============================================
+   HENRY'S JOURNAL - CSS POSITIONING EXERCISE
+   STARTER TEMPLATE - FILL IN THE BLANKS!
+   ============================================
+   
+   Complete the TODOs below to style the journal.
+   Refer to INSTRUCTIONS.md for detailed guidance.
+   
+   Author: Parker Saetang
+   Date: 12/12/2026
+
+   Special Features: #2 Hover Effects & Transitions,
+                     #3 Extra Responsive Breakpoint (tablet)
+============================================ */
+
+/* ============================================
+   STEP 1: BASE RESET & TYPOGRAPHY
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+/* ============================================
+   STEP 2: MAIN CONTAINER (Green Border Box)
+   ============================================
+   TODO: Add styles to create:
+   - White background
+   - Green border (10px solid #4CAF50)
+   - Max width of 1000px
+   - Center it horizontally
+   - Add 20px padding
+   - Set position to relative
+============================================ */
+
+#main-container {
+    background-color: #fff;
+    border: 10px solid #4CAF50;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+/* ============================================
+   STEP 3: HEADER STYLING (Red Border Box)
+   ============================================
+   TODO: Add styles to create:
+   - Light cyan background (#E0F7FA)
+   - Red border (3px solid #e74c3c)
+   - Right-align the text
+   - Add 15px padding
+   - Add 20px margin-bottom
+============================================ */
+
+#header-box {
+    background-color: #E0F7FA;
+    border: 3px solid #e74c3c;
+    text-align: right;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+#header-box h1 {
+    font-size: 2.5em;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+#header-box .tagline {
+    font-size: 1.2em;
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+/* ============================================
+   STEP 4: SIDEBAR POSITIONING (Friends Section)
+   ============================================
+   TODO: Make the sidebar float!
+   - Float to the left
+   - Set width to 150px
+   - Add 20px margin-right
+============================================ */
+
+#sidebar {
+    float: left;
+    width: 150px;
+    margin-right: 20px;
+}
+
+.sidebar-content {
+    background-color: #78909C;
+    padding: 15px;
+    border-radius: 5px;
+    color: white;
+}
+
+.sidebar-content h2 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    border-bottom: 2px solid white;
+    padding-bottom: 5px;
+}
+
+.friends-list {
+    list-style: none;
+}
+
+.friends-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.friends-list li:last-child {
+    border-bottom: none;
+}
+
+/* ============================================
+   STEP 5: MAIN CONTENT AREA
+   ============================================
+   TODO: Make content work with floated sidebar
+   - Add margin-left: 170px
+   
+   ALTERNATIVE (try this later):
+   - Remove margin-left
+   - Add: overflow: hidden
+============================================ */
+
+#content-area {
+    margin-left: 170px;
+}
+
+/* ============================================
+   STEP 6: JOURNAL ENTRIES (Blue Border Boxes)
+   ============================================
+   TODO: Style the blue boxes:
+   - Background: #E8FBFB
+   - Border: 4px solid #80DEEA
+   - Padding: 15px
+   - Margin-top: 15px
+   - Border-radius: 8px
+============================================ */
+
+.blue-box {
+    background-color: #E8FBFB;
+    border: 4px solid #80DEEA;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.blue-box:first-child {
+    margin-top: 0;
+}
+
+.entry-title {
+    color: #00838F;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #80DEEA;
+    padding-bottom: 8px;
+}
+
+/* ============================================
+   STEP 7: FLOATING IMAGES
+   ============================================
+   TODO: Make images float to the right:
+   - Float right
+   - Max-width: 200px
+   - Height: auto
+   - Margin-left: 15px
+   - Margin-bottom: 15px
+   - Border-radius: 8px
+   - Add box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2)
+============================================ */
+
+.entry-image {
+    float: right;
+    max-width: 200px;
+    height: auto;
+    margin-left: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Picture frame, as in the completed example */
+    padding: 15px;
+    background-color: #fff;
+    border: 2px solid #333;
+}
+
+/* ============================================
+   STEP 8: CLEARING FLOATS (CLEARFIX)
+   ============================================
+   TODO: Add clearfix to prevent float collapse:
+   - Use ::after pseudo-element
+   - Set content to empty string
+   - Display: table
+   - Clear: both
+============================================ */
+
+.entry-content::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ============================================
+   STEP 9: FOOTER POSITIONING
+   ============================================
+   TODO: Position footer below all content:
+   - Clear both floats
+   - Add 30px margin-top
+   - Add 20px padding-top
+   - Add border-top: 2px solid #e0e0e0
+   - Center-align text
+============================================ */
+
+#footer {
+    clear: both;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+    text-align: center;
+}
+
+.validation-badge {
+    width: 80px;
+    height: auto;
+    margin: 0 10px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.validation-badge:hover {
+    opacity: 1;
+}
+
+/* ============================================
+   STEP 10: RESPONSIVE DESIGN
+   ============================================
+   TODO: Add mobile styles (screen width < 768px):
+   - Remove sidebar float
+   - Set sidebar width to 100%
+   - Reset sidebar margins
+   - Reset content-area margin-left
+   - Remove image float
+   - Center images
+============================================ */
+
+@media screen and (max-width: 768px) {
+    #sidebar {
+        float: none;
+        width: 100%;
+        margin: 0 0 20px 0;
+    }
+    
+    #content-area {
+        margin-left: 0;
+    }
+    
+    .entry-image {
+        float: none;
+        display: block;
+        margin: 0 auto 15px auto;
+    }
+    
+    #header-box h1 {
+        font-size: 1.8em;
+    }
+}
+
+/* ============================================
+   BONUS: YOUR CREATIVE ADDITIONS!
+   ============================================
+   Add your own styles below:
+   - Hover effects
+   - Animations
+   - Color schemes
+   - Typography experiments
+============================================ */
+
+/* YOUR CREATIVE CODE HERE */
+
+/* SPECIAL FEATURE #2: HOVER EFFECTS & TRANSITIONS
+   Three elements: journal entry boxes, entry images,
+   and friends-list items. */
+
+.blue-box {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blue-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 131, 143, 0.2);
+}
+
+.entry-image {
+    transition: transform 0.3s ease;
+}
+
+.entry-image:hover {
+    transform: scale(1.05);
+}
+
+.friends-list li {
+    transition: padding-left 0.2s ease;
+}
+
+.friends-list li:hover {
+    padding-left: 8px;
+}
+
+/* SPECIAL FEATURE #3: TABLET BREAKPOINT (769px - 1024px)
+   Narrower sidebar and smaller images so the entries
+   keep room for text on mid-size screens. */
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    #sidebar {
+        width: 130px;
+    }
+
+    #content-area {
+        margin-left: 150px;
+    }
+
+    .entry-image {
+        max-width: 160px;
+    }
+
+    #header-box h1 {
+        font-size: 2.1em;
+    }
+}
