@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CW-05 JS Form Validation</title>
+    <style>
+        .error {
+            color: red;
+        }
+
+        #output p {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <form id="userForm">
+        <table>
+            <tr><td></td><td id="idErr" class="error"></td></tr>
+            <tr>
+                <td><label id="idLabel" for="userId">ID:</label></td>
+                <td><input type="text" id="userId"></td>
+            </tr>
+            <tr><td></td><td id="firstErr" class="error"></td></tr>
+            <tr>
+                <td><label id="firstLabel" for="firstName">FirstName:</label></td>
+                <td><input type="text" id="firstName"></td>
+            </tr>
+            <tr><td></td><td id="lastErr" class="error"></td></tr>
+            <tr>
+                <td><label id="lastLabel" for="lastName">LastName:</label></td>
+                <td><input type="text" id="lastName"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><button type="button" id="addBtn">Add</button></td>
+            </tr>
+        </table>
+    </form>
+
+    <div id="output"></div>
+
+    <script>
+        function printError(elemId, hintMsg) {
+            document.getElementById(elemId).innerHTML = hintMsg;
+        }
+
+        function colorize(elemId, color) {
+            document.getElementById(elemId).style.color = color;
+        }
+
+        function reportErrors(errors) {
+            var msg = "You forgot to fill in or fix the following field(s):\n";
+            for (var i = 0; i < errors.length; i++) {
+                msg += "\n" + (i + 1) + ". " + errors[i];
+            }
+            alert(msg);
+        }
+
+        function checkField(value, regex, emptyMsg, invalidMsg) {
+            if (value === "") {
+                return emptyMsg;
+            }
+            if (regex.test(value) === false) {
+                return invalidMsg;
+            }
+            return "";
+        }
+
+        function addUser() {
+            var id = document.getElementById("userId").value.trim();
+            var first = document.getElementById("firstName").value.trim();
+            var last = document.getElementById("lastName").value.trim();
+
+            var fields = [
+                { name: "ID", err: "idErr", label: "idLabel",
+                  msg: checkField(id, /^\d+$/, "Please Enter an ID", "ID must be numbers only") },
+                { name: "FirstName", err: "firstErr", label: "firstLabel",
+                  msg: checkField(first, /^[a-zA-Z\s'-]+$/, "Please Enter a First Name", "First Name can only have letters") },
+                { name: "LastName", err: "lastErr", label: "lastLabel",
+                  msg: checkField(last, /^[a-zA-Z\s'-]+$/, "Please Enter a Last Name", "Last Name can only have letters") }
+            ];
+
+            var errors = [];
+            for (var i = 0; i < fields.length; i++) {
+                printError(fields[i].err, fields[i].msg);
+                if (fields[i].msg !== "") {
+                    errors.push(fields[i].name + " - " + fields[i].msg);
+                    colorize(fields[i].label, "red");
+                } else {
+                    colorize(fields[i].label, "black");
+                }
+            }
+
+            var output = document.getElementById("output");
+
+            if (errors.length > 0) {
+                output.innerHTML = "";
+                reportErrors(errors);
+                return;
+            }
+
+            var results = ["UserID: " + id, "First Name: " + first, "Last Name: " + last];
+            output.innerHTML = "";
+            for (var j = 0; j < results.length; j++) {
+                var line = document.createElement("p");
+                line.textContent = results[j];
+                output.appendChild(line);
+            }
+
+            document.getElementById("userForm").reset();
+        }
+
+        document.getElementById("addBtn").addEventListener("click", addUser);
+    </script>
+</body>
+</html>
